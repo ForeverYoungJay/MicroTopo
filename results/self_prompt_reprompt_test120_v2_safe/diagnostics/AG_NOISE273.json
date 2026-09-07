@@ -1,0 +1,1373 @@
+{
+  "image": "/raven/u/jiya/datasets/voronoi/IMG/IMG/AG_NOISE273.png",
+  "method": "training-free Self-Prompt MatSAM2",
+  "thresholds": {
+    "images": "/raven/u/jiya/datasets/voronoi/IMG/IMG",
+    "config": "/raven/u/jiya/sam2/sam2/configs/sam2.1/sam2.1_hiera_b+.yaml",
+    "checkpoint": "/raven/u/jiya/checkpoints/sam2.1_hiera_base_plus.pt",
+    "output": "/raven/u/jiya/results/topometa/self_prompt_reprompt_test120_v2_safe",
+    "points_per_side": 24,
+    "initial_labels": "/raven/u/jiya/results/topometa/test_reprompt_box56",
+    "box_scales": [
+      0.8,
+      1.0,
+      1.25
+    ],
+    "min_quality_gain": 0.02,
+    "min_multiscale_gain": 0.1,
+    "min_boundary_gain": 0.1,
+    "min_area_ratio": 0.4,
+    "max_area_ratio": 1.8,
+    "min_new_mask_score": 0.75,
+    "missing_box_size": 96,
+    "sample_list": "splits/test.txt",
+    "image_glob": "*.png",
+    "limit": null,
+    "skip_existing": false
+  },
+  "initial_instances": 37,
+  "output_instances": 37,
+  "positive_proposals": [
+    {
+      "x": 181.0,
+      "y": 84.0,
+      "label": 1,
+      "reason": "edge_enclosed_region_inside_merged_mask",
+      "score": 0.750000178115439
+    },
+    {
+      "x": 116.0,
+      "y": 127.0,
+      "label": 1,
+      "reason": "edge_enclosed_region_inside_merged_mask",
+      "score": 0.7317073419379868
+    },
+    {
+      "x": 115.0,
+      "y": 226.0,
+      "label": 1,
+      "reason": "edge_enclosed_region_inside_merged_mask",
+      "score": 0.6976743644259441
+    },
+    {
+      "x": 101.0,
+      "y": 106.0,
+      "label": 1,
+      "reason": "edge_enclosed_region_inside_merged_mask",
+      "score": 0.6858407343748055
+    },
+    {
+      "x": 214.0,
+      "y": 63.0,
+      "label": 1,
+      "reason": "edge_enclosed_region_inside_merged_mask",
+      "score": 0.6782607787723733
+    },
+    {
+      "x": 196.0,
+      "y": 98.0,
+      "label": 1,
+      "reason": "edge_enclosed_region_inside_merged_mask",
+      "score": 0.6769596650807166
+    },
+    {
+      "x": 100.0,
+      "y": 63.0,
+      "label": 1,
+      "reason": "edge_enclosed_region_inside_merged_mask",
+      "score": 0.6730769223742981
+    },
+    {
+      "x": 176.0,
+      "y": 230.0,
+      "label": 1,
+      "reason": "edge_enclosed_region_inside_merged_mask",
+      "score": 0.670454458604873
+    },
+    {
+      "x": 117.0,
+      "y": 212.0,
+      "label": 1,
+      "reason": "edge_enclosed_region_inside_merged_mask",
+      "score": 0.6687897684511956
+    },
+    {
+      "x": 198.0,
+      "y": 81.0,
+      "label": 1,
+      "reason": "edge_enclosed_region_inside_merged_mask",
+      "score": 0.6633905704883641
+    },
+    {
+      "x": 58.0,
+      "y": 143.0,
+      "label": 1,
+      "reason": "edge_enclosed_region_inside_merged_mask",
+      "score": 0.6587300998519949
+    },
+    {
+      "x": 184.0,
+      "y": 179.0,
+      "label": 1,
+      "reason": "edge_enclosed_region_inside_merged_mask",
+      "score": 0.6567164373792183
+    }
+  ],
+  "positive_attempts": [
+    {
+      "proposal": {
+        "x": 181.0,
+        "y": 84.0,
+        "label": 1,
+        "reason": "edge_enclosed_region_inside_merged_mask",
+        "score": 0.750000178115439
+      },
+      "sam2_score": 0.7227504253387451,
+      "evidence": {
+        "boundary_confidence": 0.5112316291677074,
+        "multiscale_consistency": 1.0,
+        "mask_stability": 0.39931389365351627,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.4481344521045685,
+        "quality": 0.6472975764435438,
+        "suspicious": false
+      },
+      "foreground_overlap": 0.7486715213540641,
+      "parent_instance_id": 0,
+      "parent_area_ratio": 5081.0,
+      "accepted": false
+    },
+    {
+      "proposal": {
+        "x": 116.0,
+        "y": 127.0,
+        "label": 1,
+        "reason": "edge_enclosed_region_inside_merged_mask",
+        "score": 0.7317073419379868
+      },
+      "sam2_score": 0.7101719379425049,
+      "evidence": {
+        "boundary_confidence": 0.5667398723029503,
+        "multiscale_consistency": 1.0,
+        "mask_stability": 0.5201594358424038,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5040554404258728,
+        "quality": 0.6965279433293929,
+        "suspicious": false
+      },
+      "foreground_overlap": 0.8997711670480549,
+      "parent_instance_id": 0,
+      "parent_area_ratio": 4370.0,
+      "accepted": false
+    },
+    {
+      "proposal": {
+        "x": 115.0,
+        "y": 226.0,
+        "label": 1,
+        "reason": "edge_enclosed_region_inside_merged_mask",
+        "score": 0.6976743644259441
+      },
+      "sam2_score": 0.8539396524429321,
+      "evidence": {
+        "boundary_confidence": 0.7672092190534636,
+        "multiscale_consistency": 1.0,
+        "mask_stability": 0.7497927604310584,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.483067125082016,
+        "quality": 0.7883742818659809,
+        "suspicious": false
+      },
+      "foreground_overlap": 0.6952548893876243,
+      "parent_instance_id": 32,
+      "parent_area_ratio": 3.0789733464955575,
+      "accepted": false
+    },
+    {
+      "proposal": {
+        "x": 101.0,
+        "y": 106.0,
+        "label": 1,
+        "reason": "edge_enclosed_region_inside_merged_mask",
+        "score": 0.6858407343748055
+      },
+      "sam2_score": 0.8369444608688354,
+      "evidence": {
+        "boundary_confidence": 0.6488129572953039,
+        "multiscale_consistency": 1.0,
+        "mask_stability": 0.47578775064793344,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.47585687041282654,
+        "quality": 0.7025321635359779,
+        "suspicious": false
+      },
+      "foreground_overlap": 0.9123740733700817,
+      "parent_instance_id": 14,
+      "parent_area_ratio": 3.6893408134642356,
+      "accepted": false
+    },
+    {
+      "proposal": {
+        "x": 214.0,
+        "y": 63.0,
+        "label": 1,
+        "reason": "edge_enclosed_region_inside_merged_mask",
+        "score": 0.6782607787723733
+      },
+      "sam2_score": 0.8296553492546082,
+      "evidence": {
+        "boundary_confidence": 0.4998009480682546,
+        "multiscale_consistency": 1.0,
+        "mask_stability": 0.3099629171817058,
+        "grayscale_consistency": 0.9841143764892772,
+        "edge_alignment": 0.5573131442070007,
+        "quality": 0.6460226057681966,
+        "suspicious": false
+      },
+      "foreground_overlap": 0.7111764065730765,
+      "parent_instance_id": 0,
+      "parent_area_ratio": 9189.0,
+      "accepted": false
+    },
+    {
+      "proposal": {
+        "x": 196.0,
+        "y": 98.0,
+        "label": 1,
+        "reason": "edge_enclosed_region_inside_merged_mask",
+        "score": 0.6769596650807166
+      },
+      "sam2_score": 0.5847623348236084,
+      "evidence": {
+        "boundary_confidence": 0.5581881294533482,
+        "multiscale_consistency": 1.0,
+        "mask_stability": 0.3058108621344474,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5452901721000671,
+        "quality": 0.6597672392102399,
+        "suspicious": false
+      },
+      "foreground_overlap": 0.8199013157894737,
+      "parent_instance_id": 12,
+      "parent_area_ratio": 3.8953550453817405,
+      "accepted": false
+    },
+    {
+      "proposal": {
+        "x": 100.0,
+        "y": 63.0,
+        "label": 1,
+        "reason": "edge_enclosed_region_inside_merged_mask",
+        "score": 0.6730769223742981
+      },
+      "sam2_score": 0.6156349778175354,
+      "evidence": {
+        "boundary_confidence": 0.5182393659279994,
+        "multiscale_consistency": 1.0,
+        "mask_stability": 0.4543877551020408,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.4980030655860901,
+        "quality": 0.670038005619626,
+        "suspicious": false
+      },
+      "foreground_overlap": 0.951194337953406,
+      "parent_instance_id": 10,
+      "parent_area_ratio": 5.713563605728728,
+      "accepted": false
+    },
+    {
+      "proposal": {
+        "x": 176.0,
+        "y": 230.0,
+        "label": 1,
+        "reason": "edge_enclosed_region_inside_merged_mask",
+        "score": 0.670454458604873
+      },
+      "sam2_score": 0.7905496954917908,
+      "evidence": {
+        "boundary_confidence": 0.7305506572788714,
+        "multiscale_consistency": 1.0,
+        "mask_stability": 0.694010831474992,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5137344002723694,
+        "quality": 0.7741867106691901,
+        "suspicious": false
+      },
+      "foreground_overlap": 0.7985804718971802,
+      "parent_instance_id": 30,
+      "parent_area_ratio": 7.131326949384405,
+      "accepted": false
+    },
+    {
+      "proposal": {
+        "x": 117.0,
+        "y": 212.0,
+        "label": 1,
+        "reason": "edge_enclosed_region_inside_merged_mask",
+        "score": 0.6687897684511956
+      },
+      "sam2_score": 0.8970492482185364,
+      "evidence": {
+        "boundary_confidence": 0.7640789045510284,
+        "multiscale_consistency": 1.0,
+        "mask_stability": 0.750367107195301,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.43213728070259094,
+        "quality": 0.7775206037173356,
+        "suspicious": false
+      },
+      "foreground_overlap": 0.6584776480064438,
+      "parent_instance_id": 32,
+      "parent_area_ratio": 3.6767028627838103,
+      "accepted": false
+    },
+    {
+      "proposal": {
+        "x": 198.0,
+        "y": 81.0,
+        "label": 1,
+        "reason": "edge_enclosed_region_inside_merged_mask",
+        "score": 0.6633905704883641
+      },
+      "sam2_score": 0.7570551037788391,
+      "evidence": {
+        "boundary_confidence": 0.5705278989363974,
+        "multiscale_consistency": 1.0,
+        "mask_stability": 0.3532388663967611,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5086094737052917,
+        "quality": 0.6650016427545099,
+        "suspicious": false
+      },
+      "foreground_overlap": 0.731746242851443,
+      "parent_instance_id": 12,
+      "parent_area_ratio": 4.0144153764014945,
+      "accepted": false
+    },
+    {
+      "proposal": {
+        "x": 58.0,
+        "y": 143.0,
+        "label": 1,
+        "reason": "edge_enclosed_region_inside_merged_mask",
+        "score": 0.6587300998519949
+      },
+      "sam2_score": 0.8828623294830322,
+      "evidence": {
+        "boundary_confidence": 0.6491301329683251,
+        "multiscale_consistency": 1.0,
+        "mask_stability": 0.7293119956230338,
+        "grayscale_consistency": 0.9899555727255167,
+        "edge_alignment": 0.49076759815216064,
+        "quality": 0.7547917879059477,
+        "suspicious": false
+      },
+      "foreground_overlap": 0.8463975983989326,
+      "parent_instance_id": 20,
+      "parent_area_ratio": 4.146611341632089,
+      "accepted": false
+    },
+    {
+      "proposal": {
+        "x": 184.0,
+        "y": 179.0,
+        "label": 1,
+        "reason": "edge_enclosed_region_inside_merged_mask",
+        "score": 0.6567164373792183
+      },
+      "sam2_score": 0.7039350867271423,
+      "evidence": {
+        "boundary_confidence": 0.504621755360961,
+        "multiscale_consistency": 1.0,
+        "mask_stability": 0.4070516717325228,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5083053708076477,
+        "quality": 0.6592268473482744,
+        "suspicious": false
+      },
+      "foreground_overlap": 0.7312067811733214,
+      "parent_instance_id": 25,
+      "parent_area_ratio": 3.8546861564918316,
+      "accepted": false
+    }
+  ],
+  "instances": [
+    {
+      "quality": 0.749280020857499,
+      "source": "initial",
+      "initial_instance_id": 1,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.8560999180998833,
+        "multiscale_consistency": 0.8461609832780898,
+        "mask_stability": 0.7089072543617998,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.37120696902275085,
+        "quality": 0.749280020857499,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.8560999180998833,
+        "multiscale_consistency": 0.8461609832780898,
+        "mask_stability": 0.7089072543617998,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.37120696902275085,
+        "quality": 0.749280020857499,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 4
+    },
+    {
+      "quality": 0.6662793512680104,
+      "source": "initial",
+      "initial_instance_id": 2,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.5151543668072375,
+        "multiscale_consistency": 0.6431841985604639,
+        "mask_stability": 0.6995551961180753,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5947144031524658,
+        "quality": 0.6662793512680104,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.5151543668072375,
+        "multiscale_consistency": 0.6431841985604639,
+        "mask_stability": 0.6995551961180753,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5947144031524658,
+        "quality": 0.6662793512680104,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 21
+    },
+    {
+      "quality": 0.6835128244001848,
+      "source": "initial",
+      "initial_instance_id": 3,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.5403714380249727,
+        "multiscale_consistency": 0.6757693600504554,
+        "mask_stability": 0.7370259481037924,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5793045163154602,
+        "quality": 0.6835128244001848,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.5403714380249727,
+        "multiscale_consistency": 0.6757693600504554,
+        "mask_stability": 0.7370259481037924,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5793045163154602,
+        "quality": 0.6835128244001848,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 18
+    },
+    {
+      "quality": 0.6887659142834632,
+      "source": "initial",
+      "initial_instance_id": 4,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.5882609000237519,
+        "multiscale_consistency": 0.7227792284258955,
+        "mask_stability": 0.7282741738066095,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5074500441551208,
+        "quality": 0.6887659142834632,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.5882609000237519,
+        "multiscale_consistency": 0.7227792284258955,
+        "mask_stability": 0.7282741738066095,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5074500441551208,
+        "quality": 0.6887659142834632,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 17
+    },
+    {
+      "quality": 0.6438245266530125,
+      "source": "initial",
+      "initial_instance_id": 5,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.5401025507816845,
+        "multiscale_consistency": 0.6740337315530569,
+        "mask_stability": 0.6296477495107632,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.49031296372413635,
+        "quality": 0.6438245266530125,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.5401025507816845,
+        "multiscale_consistency": 0.6740337315530569,
+        "mask_stability": 0.6296477495107632,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.49031296372413635,
+        "quality": 0.6438245266530125,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 24
+    },
+    {
+      "quality": 0.6485502530849883,
+      "source": "initial",
+      "initial_instance_id": 6,
+      "action": "mask_feedback_accepted",
+      "evidence_before": {
+        "boundary_confidence": 0.5022708793734723,
+        "multiscale_consistency": 0.4713334712074931,
+        "mask_stability": 0.4823383084577114,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.4865518808364868,
+        "quality": 0.5636124519437062,
+        "suspicious": true
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.7355368054533716,
+        "multiscale_consistency": 0.6790798705201192,
+        "mask_stability": 0.4011382412337066,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.49311214685440063,
+        "quality": 0.6485502530849883,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 23
+    },
+    {
+      "quality": 0.5529746675387683,
+      "source": "initial",
+      "initial_instance_id": 7,
+      "action": "mask_feedback_rejected",
+      "evidence_before": {
+        "boundary_confidence": 0.5811292932035633,
+        "multiscale_consistency": 0.5182853588291622,
+        "mask_stability": 0.28941176470588237,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.48076459765434265,
+        "quality": 0.5529746675387683,
+        "suspicious": true
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.5811292932035633,
+        "multiscale_consistency": 0.5182853588291622,
+        "mask_stability": 0.28941176470588237,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.48076459765434265,
+        "quality": 0.5529746675387683,
+        "suspicious": true
+      },
+      "negative_points": [],
+      "output_instance_id": 33
+    },
+    {
+      "quality": 0.639249275353505,
+      "source": "initial",
+      "initial_instance_id": 8,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.5761675909395697,
+        "multiscale_consistency": 0.5563528402507428,
+        "mask_stability": 0.7245632065775951,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.44512084126472473,
+        "quality": 0.639249275353505,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.5761675909395697,
+        "multiscale_consistency": 0.5563528402507428,
+        "mask_stability": 0.7245632065775951,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.44512084126472473,
+        "quality": 0.639249275353505,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 25
+    },
+    {
+      "quality": 0.6974822387573031,
+      "source": "initial",
+      "initial_instance_id": 9,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.9185724053404659,
+        "multiscale_consistency": 0.6447601031688747,
+        "mask_stability": 0.46518105849582175,
+        "grayscale_consistency": 0.9830866807610994,
+        "edge_alignment": 0.491939514875412,
+        "quality": 0.6974822387573031,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.9185724053404659,
+        "multiscale_consistency": 0.6447601031688747,
+        "mask_stability": 0.46518105849582175,
+        "grayscale_consistency": 0.9830866807610994,
+        "edge_alignment": 0.491939514875412,
+        "quality": 0.6974822387573031,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 16
+    },
+    {
+      "quality": 0.6164574228686213,
+      "source": "initial",
+      "initial_instance_id": 10,
+      "action": "mask_feedback_rejected",
+      "evidence_before": {
+        "boundary_confidence": 0.4481153634541386,
+        "multiscale_consistency": 0.5218821584226422,
+        "mask_stability": 0.7246743849493488,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5255863666534424,
+        "quality": 0.6164574228686213,
+        "suspicious": true
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.4481153634541386,
+        "multiscale_consistency": 0.5218821584226422,
+        "mask_stability": 0.7246743849493488,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5255863666534424,
+        "quality": 0.6164574228686213,
+        "suspicious": true
+      },
+      "negative_points": [],
+      "output_instance_id": 27
+    },
+    {
+      "quality": 0.8824885272385654,
+      "source": "initial",
+      "initial_instance_id": 11,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.9040034662295645,
+        "multiscale_consistency": 0.9423757862623132,
+        "mask_stability": 0.8558495821727019,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.7342129349708557,
+        "quality": 0.8824885272385654,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.9040034662295645,
+        "multiscale_consistency": 0.9423757862623132,
+        "mask_stability": 0.8558495821727019,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.7342129349708557,
+        "quality": 0.8824885272385654,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 1
+    },
+    {
+      "quality": 0.7104609481359978,
+      "source": "initial",
+      "initial_instance_id": 12,
+      "action": "mask_feedback_accepted",
+      "evidence_before": {
+        "boundary_confidence": 0.3026155689002938,
+        "multiscale_consistency": 0.6067566423687417,
+        "mask_stability": 0.46631721995728986,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5079784393310547,
+        "quality": 0.5418643525564908,
+        "suspicious": true
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.853805033114972,
+        "multiscale_consistency": 0.7748696480361669,
+        "mask_stability": 0.5494480220791168,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.41073077917099,
+        "quality": 0.7104609481359978,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 12
+    },
+    {
+      "quality": 0.5991618281180424,
+      "source": "initial",
+      "initial_instance_id": 13,
+      "action": "mask_feedback_rejected",
+      "evidence_before": {
+        "boundary_confidence": 0.4956038651276384,
+        "multiscale_consistency": 0.3627040832761648,
+        "mask_stability": 0.7590439276485789,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5045562982559204,
+        "quality": 0.5991618281180424,
+        "suspicious": true
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.4956038651276384,
+        "multiscale_consistency": 0.3627040832761648,
+        "mask_stability": 0.7590439276485789,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5045562982559204,
+        "quality": 0.5991618281180424,
+        "suspicious": true
+      },
+      "negative_points": [],
+      "output_instance_id": 30
+    },
+    {
+      "quality": 0.6205310466832508,
+      "source": "initial",
+      "initial_instance_id": 14,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.3654949722946042,
+        "multiscale_consistency": 0.5082320409672265,
+        "mask_stability": 0.8129072292894819,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5746472477912903,
+        "quality": 0.6205310466832508,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.3654949722946042,
+        "multiscale_consistency": 0.5082320409672265,
+        "mask_stability": 0.8129072292894819,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5746472477912903,
+        "quality": 0.6205310466832508,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 26
+    },
+    {
+      "quality": 0.7306561719449273,
+      "source": "initial",
+      "initial_instance_id": 15,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.7802505574171722,
+        "multiscale_consistency": 0.6983008263747625,
+        "mask_stability": 0.7528764382191095,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.4767903983592987,
+        "quality": 0.7306561719449273,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.7802505574171722,
+        "multiscale_consistency": 0.6983008263747625,
+        "mask_stability": 0.7528764382191095,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.4767903983592987,
+        "quality": 0.7306561719449273,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 9
+    },
+    {
+      "quality": 0.7271485223942746,
+      "source": "initial",
+      "initial_instance_id": 16,
+      "action": "negative_feedback_rejected",
+      "evidence_before": {
+        "boundary_confidence": 0.6459040035070137,
+        "multiscale_consistency": 0.7699440081619614,
+        "mask_stability": 0.8615984405458089,
+        "grayscale_consistency": 0.7582417582417582,
+        "edge_alignment": 0.6281388401985168,
+        "quality": 0.7271485223942746,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.6459040035070137,
+        "multiscale_consistency": 0.7699440081619614,
+        "mask_stability": 0.8615984405458089,
+        "grayscale_consistency": 0.7582417582417582,
+        "edge_alignment": 0.6281388401985168,
+        "quality": 0.7271485223942746,
+        "suspicious": false
+      },
+      "negative_points": [
+        {
+          "x": 35.0,
+          "y": 103.0,
+          "label": 0,
+          "reason": "foreground_gray_texture_outlier",
+          "score": 3.573350667953491
+        },
+        {
+          "x": 33.0,
+          "y": 108.0,
+          "label": 0,
+          "reason": "foreground_gray_texture_outlier",
+          "score": 3.2574620246887207
+        }
+      ],
+      "output_instance_id": 10
+    },
+    {
+      "quality": 0.6043249508342784,
+      "source": "initial",
+      "initial_instance_id": 17,
+      "action": "mask_feedback_rejected",
+      "evidence_before": {
+        "boundary_confidence": 0.5319280931792706,
+        "multiscale_consistency": 0.14145184717631795,
+        "mask_stability": 0.8333333333333334,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.6319294571876526,
+        "quality": 0.6043249508342784,
+        "suspicious": true
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.5319280931792706,
+        "multiscale_consistency": 0.14145184717631795,
+        "mask_stability": 0.8333333333333334,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.6319294571876526,
+        "quality": 0.6043249508342784,
+        "suspicious": true
+      },
+      "negative_points": [],
+      "output_instance_id": 29
+    },
+    {
+      "quality": 0.7554547905787924,
+      "source": "initial",
+      "initial_instance_id": 18,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.5950499975437743,
+        "multiscale_consistency": 0.8012213874264625,
+        "mask_stability": 0.9111001964636543,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5711398720741272,
+        "quality": 0.7554547905787924,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.5950499975437743,
+        "multiscale_consistency": 0.8012213874264625,
+        "mask_stability": 0.9111001964636543,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5711398720741272,
+        "quality": 0.7554547905787924,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 2
+    },
+    {
+      "quality": 0.7534295322866783,
+      "source": "initial",
+      "initial_instance_id": 19,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.6776559853860659,
+        "multiscale_consistency": 0.7961746258374615,
+        "mask_stability": 0.8288822947576657,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5450207591056824,
+        "quality": 0.7534295322866783,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.6776559853860659,
+        "multiscale_consistency": 0.7961746258374615,
+        "mask_stability": 0.8288822947576657,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5450207591056824,
+        "quality": 0.7534295322866783,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 3
+    },
+    {
+      "quality": 0.5539015896831052,
+      "source": "initial",
+      "initial_instance_id": 20,
+      "action": "mask_feedback_rejected",
+      "evidence_before": {
+        "boundary_confidence": 0.3703296080655827,
+        "multiscale_consistency": 0.4401612010005651,
+        "mask_stability": 0.6318156267566049,
+        "grayscale_consistency": 0.9958677685950413,
+        "edge_alignment": 0.48771828413009644,
+        "quality": 0.5539015896831052,
+        "suspicious": true
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.3703296080655827,
+        "multiscale_consistency": 0.4401612010005651,
+        "mask_stability": 0.6318156267566049,
+        "grayscale_consistency": 0.9958677685950413,
+        "edge_alignment": 0.48771828413009644,
+        "quality": 0.5539015896831052,
+        "suspicious": true
+      },
+      "negative_points": [],
+      "output_instance_id": 32
+    },
+    {
+      "quality": 0.7101137353538429,
+      "source": "initial",
+      "initial_instance_id": 21,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.5395342533641477,
+        "multiscale_consistency": 0.711350562140825,
+        "mask_stability": 0.8559451219512195,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5588551759719849,
+        "quality": 0.7101137353538429,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.5395342533641477,
+        "multiscale_consistency": 0.711350562140825,
+        "mask_stability": 0.8559451219512195,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5588551759719849,
+        "quality": 0.7101137353538429,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 13
+    },
+    {
+      "quality": 0.7173051775267653,
+      "source": "initial",
+      "initial_instance_id": 22,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.877504869116624,
+        "multiscale_consistency": 0.7989737047322021,
+        "mask_stability": 0.5609436435124509,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.37972745299339294,
+        "quality": 0.7173051775267653,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.877504869116624,
+        "multiscale_consistency": 0.7989737047322021,
+        "mask_stability": 0.5609436435124509,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.37972745299339294,
+        "quality": 0.7173051775267653,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 11
+    },
+    {
+      "quality": 0.6123481177150831,
+      "source": "initial",
+      "initial_instance_id": 23,
+      "action": "mask_feedback_rejected",
+      "evidence_before": {
+        "boundary_confidence": 0.5043704398919464,
+        "multiscale_consistency": 0.24731521383241242,
+        "mask_stability": 0.894212523719165,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.539749801158905,
+        "quality": 0.6123481177150831,
+        "suspicious": true
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.5043704398919464,
+        "multiscale_consistency": 0.24731521383241242,
+        "mask_stability": 0.894212523719165,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.539749801158905,
+        "quality": 0.6123481177150831,
+        "suspicious": true
+      },
+      "negative_points": [],
+      "output_instance_id": 28
+    },
+    {
+      "quality": 0.7061534866269634,
+      "source": "initial",
+      "initial_instance_id": 24,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.6827652626580063,
+        "multiscale_consistency": 0.6308268040564607,
+        "mask_stability": 0.8227467811158798,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.47373726963996887,
+        "quality": 0.7061534866269634,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.6827652626580063,
+        "multiscale_consistency": 0.6308268040564607,
+        "mask_stability": 0.8227467811158798,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.47373726963996887,
+        "quality": 0.7061534866269634,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 14
+    },
+    {
+      "quality": 0.7432883587138592,
+      "source": "initial",
+      "initial_instance_id": 25,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.7453159462695247,
+        "multiscale_consistency": 0.6585460127407582,
+        "mask_stability": 0.8183673469387756,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5578835010528564,
+        "quality": 0.7432883587138592,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.7453159462695247,
+        "multiscale_consistency": 0.6585460127407582,
+        "mask_stability": 0.8183673469387756,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5578835010528564,
+        "quality": 0.7432883587138592,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 6
+    },
+    {
+      "quality": 0.7432984569134266,
+      "source": "initial",
+      "initial_instance_id": 26,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.5895301008753564,
+        "multiscale_consistency": 0.7465010251513529,
+        "mask_stability": 0.9141588554514061,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5689197778701782,
+        "quality": 0.7432984569134266,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.5895301008753564,
+        "multiscale_consistency": 0.7465010251513529,
+        "mask_stability": 0.9141588554514061,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.5689197778701782,
+        "quality": 0.7432984569134266,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 5
+    },
+    {
+      "quality": 0.6832400094644733,
+      "source": "initial",
+      "initial_instance_id": 27,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.5999179330824346,
+        "multiscale_consistency": 0.6504226857192292,
+        "mask_stability": 0.7680140597539543,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.4978658854961395,
+        "quality": 0.6832400094644733,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.5999179330824346,
+        "multiscale_consistency": 0.6504226857192292,
+        "mask_stability": 0.7680140597539543,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.4978658854961395,
+        "quality": 0.6832400094644733,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 19
+    },
+    {
+      "quality": 0.733726949885142,
+      "source": "initial",
+      "initial_instance_id": 28,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.7580891037996942,
+        "multiscale_consistency": 0.7674972185654306,
+        "mask_stability": 0.7409342347879533,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.46259191632270813,
+        "quality": 0.733726949885142,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.7580891037996942,
+        "multiscale_consistency": 0.7674972185654306,
+        "mask_stability": 0.7409342347879533,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.46259191632270813,
+        "quality": 0.733726949885142,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 8
+    },
+    {
+      "quality": 0.5389069466377261,
+      "source": "initial",
+      "initial_instance_id": 29,
+      "action": "mask_feedback_rejected",
+      "evidence_before": {
+        "boundary_confidence": 0.40923571180912405,
+        "multiscale_consistency": 0.5159865879021684,
+        "mask_stability": 0.4329542449087543,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.4840492606163025,
+        "quality": 0.5389069466377261,
+        "suspicious": true
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.40923571180912405,
+        "multiscale_consistency": 0.5159865879021684,
+        "mask_stability": 0.4329542449087543,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.4840492606163025,
+        "quality": 0.5389069466377261,
+        "suspicious": true
+      },
+      "negative_points": [],
+      "output_instance_id": 34
+    },
+    {
+      "quality": 0.4987913202069509,
+      "source": "initial",
+      "initial_instance_id": 30,
+      "action": "mask_feedback_rejected",
+      "evidence_before": {
+        "boundary_confidence": 0.32341722292366,
+        "multiscale_consistency": 0.27534138034410927,
+        "mask_stability": 0.5964497041420118,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.4678939878940582,
+        "quality": 0.4987913202069509,
+        "suspicious": true
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.32341722292366,
+        "multiscale_consistency": 0.27534138034410927,
+        "mask_stability": 0.5964497041420118,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.4678939878940582,
+        "quality": 0.4987913202069509,
+        "suspicious": true
+      },
+      "negative_points": [],
+      "output_instance_id": 36
+    },
+    {
+      "quality": 0.5541760638786447,
+      "source": "initial",
+      "initial_instance_id": 31,
+      "action": "mask_feedback_rejected",
+      "evidence_before": {
+        "boundary_confidence": 0.44350052185676,
+        "multiscale_consistency": 0.23931228806924057,
+        "mask_stability": 0.6151736745886655,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.6120187044143677,
+        "quality": 0.5541760638786447,
+        "suspicious": true
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.44350052185676,
+        "multiscale_consistency": 0.23931228806924057,
+        "mask_stability": 0.6151736745886655,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.6120187044143677,
+        "quality": 0.5541760638786447,
+        "suspicious": true
+      },
+      "negative_points": [],
+      "output_instance_id": 31
+    },
+    {
+      "quality": 0.6551036216537169,
+      "source": "initial",
+      "initial_instance_id": 32,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.4851500971978333,
+        "multiscale_consistency": 0.6588188616772205,
+        "mask_stability": 0.7113144758735441,
+        "grayscale_consistency": 0.9817490494296578,
+        "edge_alignment": 0.5626353621482849,
+        "quality": 0.6551036216537169,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.4851500971978333,
+        "multiscale_consistency": 0.6588188616772205,
+        "mask_stability": 0.7113144758735441,
+        "grayscale_consistency": 0.9817490494296578,
+        "edge_alignment": 0.5626353621482849,
+        "quality": 0.6551036216537169,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 22
+    },
+    {
+      "quality": 0.528847748055971,
+      "source": "initial",
+      "initial_instance_id": 33,
+      "action": "mask_feedback_rejected",
+      "evidence_before": {
+        "boundary_confidence": 0.2763436205799243,
+        "multiscale_consistency": 0.3462775335418821,
+        "mask_stability": 0.7068565750248427,
+        "grayscale_consistency": 0.9696202531645569,
+        "edge_alignment": 0.5184599161148071,
+        "quality": 0.528847748055971,
+        "suspicious": true
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.2763436205799243,
+        "multiscale_consistency": 0.3462775335418821,
+        "mask_stability": 0.7068565750248427,
+        "grayscale_consistency": 0.9696202531645569,
+        "edge_alignment": 0.5184599161148071,
+        "quality": 0.528847748055971,
+        "suspicious": true
+      },
+      "negative_points": [],
+      "output_instance_id": 35
+    },
+    {
+      "quality": 0.7027795547032875,
+      "source": "initial",
+      "initial_instance_id": 34,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.6622288164378228,
+        "multiscale_consistency": 0.6470606941376705,
+        "mask_stability": 0.8038216560509555,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.48522940278053284,
+        "quality": 0.7027795547032875,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.6622288164378228,
+        "multiscale_consistency": 0.6470606941376705,
+        "mask_stability": 0.8038216560509555,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.48522940278053284,
+        "quality": 0.7027795547032875,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 15
+    },
+    {
+      "quality": 0.38046057910701075,
+      "source": "initial",
+      "initial_instance_id": 35,
+      "action": "mask_feedback_rejected",
+      "evidence_before": {
+        "boundary_confidence": 0.4115314298022564,
+        "multiscale_consistency": 0.06360085988671739,
+        "mask_stability": 0.687192118226601,
+        "grayscale_consistency": 0.0,
+        "edge_alignment": 0.6370956301689148,
+        "quality": 0.38046057910701075,
+        "suspicious": true
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.4115314298022564,
+        "multiscale_consistency": 0.06360085988671739,
+        "mask_stability": 0.687192118226601,
+        "grayscale_consistency": 0.0,
+        "edge_alignment": 0.6370956301689148,
+        "quality": 0.38046057910701075,
+        "suspicious": true
+      },
+      "negative_points": [],
+      "output_instance_id": 37
+    },
+    {
+      "quality": 0.6782046959434179,
+      "source": "initial",
+      "initial_instance_id": 36,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.6451468783837124,
+        "multiscale_consistency": 0.5198674311561766,
+        "mask_stability": 0.7352212389380531,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.579501211643219,
+        "quality": 0.6782046959434179,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.6451468783837124,
+        "multiscale_consistency": 0.5198674311561766,
+        "mask_stability": 0.7352212389380531,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.579501211643219,
+        "quality": 0.6782046959434179,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 20
+    },
+    {
+      "quality": 0.7369499310474013,
+      "source": "initial",
+      "initial_instance_id": 37,
+      "action": "kept",
+      "evidence_before": {
+        "boundary_confidence": 0.8211804266587835,
+        "multiscale_consistency": 0.7273045810763801,
+        "mask_stability": 0.7490494296577946,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.4319201111793518,
+        "quality": 0.7369499310474013,
+        "suspicious": false
+      },
+      "evidence_after": {
+        "boundary_confidence": 0.8211804266587835,
+        "multiscale_consistency": 0.7273045810763801,
+        "mask_stability": 0.7490494296577946,
+        "grayscale_consistency": 1.0,
+        "edge_alignment": 0.4319201111793518,
+        "quality": 0.7369499310474013,
+        "suspicious": false
+      },
+      "negative_points": [],
+      "output_instance_id": 7
+    }
+  ]
+}

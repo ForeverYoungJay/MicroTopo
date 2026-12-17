@@ -4,6 +4,16 @@ Training-free instance-mask refinement and metrology for materials microscopy.
 MicroTopo uses image-derived prompts to recover missed regions and evaluates
 how mask changes affect instance quality, grain counts, and size distributions.
 
+## Method overview
+
+![Six-stage Self-Prompt workflow. A micrograph yields first-pass masks, an audit generates positive and negative point prompts, and a frozen SAM2 decoder proposes changes that pass evidence and geometry checks before mask assembly.](figures/microtopo_method.png)
+
+Self-Prompt proposes positive points for missed or merged grains and negative
+points for suspected foreground outliers. When repairing a mask, it feeds
+the prior mask logits back to the frozen decoder. The system records proposals
+and acceptance decisions alongside the refined instance labels.
+[Method details](SELF_PROMPT_MATSAM2.md) · [Figure source](scripts/plot_microtopo_method.py)
+
 ## Selected results
 
 ![Four synthetic microscopy cases comparing zero-shot SAM2, candidate generation, SAM2 re-prompting, and auditor selection against ground truth](figures/segmentation_comparison/segmentation_comparison.png)

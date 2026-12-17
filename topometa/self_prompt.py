@@ -201,19 +201,39 @@ def missing_positive_proposals(
     labels_or_foreground: np.ndarray,
     *,
     config: FeedbackConfig = FeedbackConfig(),
+    mode: str = "edge",
 ) -> list[PointProposal]:
-    """Find gradient-enclosed regions largely absent from first-pass masks."""
+    """Find rule-based regions largely absent from first-pass masks.
+
+    ``edge`` follows the polycrystalline/Canny branch. ``otsu`` follows the
+    paper's multiphase branch and considers bounded components on both sides
+    of the threshold, avoiding an assumed bright/dark foreground polarity.
+    """
 
     gray = _gray(image)
     label_image = np.asarray(labels_or_foreground)
     foreground = label_image > 0
     gradient = _gradient(gray)
+    if mode not in {"edge", "otsu"}:
+        raise ValueError("mode must be 'edge' or 'otsu'")
     try:
         import cv2
 
         pixels = np.clip(gray * 255.0, 0, 255).astype(np.uint8)
-        median = float(np.median(pixels))
-        edges = cv2.Canny(pixels, int(max(0, 0.67 * median)), int(min(255, max(32, 1.33 * median)))) > 0
+        if mode == "edge":
+            median = float(np.median(pixels))
+            edges = cv2.Canny(
+                pixels, int(max(0, 0.67 * median)), int(min(255, max(32, 1.33 * median)))
+            ) > 0
+            enclosed = binary_fill_holes(binary_closing(edges, iterations=2)) & ~edges
+            component_maps = [label(enclosed)]
+        else:
+            blurred = cv2.GaussianBlur(pixels, (5, 5), 0)
+            _, thresholded = cv2.threshold(
+                blurred, 50, 225, cv2.THRESH_BINARY + cv2.THRESH_OTSU
+            )
+            partition = thresholded > 0
+            component_maps = [label(partition), label(~partition)]
     except ImportError:
         # A deterministic Sobel fallback keeps CPU analysis usable when OpenCV
         # is absent; production GPU requirements install OpenCV for Canny.
@@ -222,17 +242,19 @@ def missing_positive_proposals(
             return []
         edge_threshold = float(np.percentile(nonzero_gradient, 82))
         edges = gradient >= edge_threshold
-    enclosed = binary_fill_holes(binary_closing(edges, iterations=2)) & ~edges
-    components, count = label(enclosed)
+        enclosed = binary_fill_holes(binary_closing(edges, iterations=2)) & ~edges
+        component_maps = [label(enclosed)]
     image_area = foreground.size
     proposals: list[PointProposal] = []
-    for component_id in range(1, count + 1):
-        region = components == component_id
+    regions = []
+    for components, count in component_maps:
+        regions.extend(components == component_id for component_id in range(1, count + 1))
+    for region in regions:
         area = int(region.sum())
         if area < config.min_missing_area or area > config.max_missing_fraction * image_area:
             continue
         coverage = float(foreground[region].mean())
-        reason = "edge_enclosed_uncovered_region"
+        reason = "edge_enclosed_uncovered_region" if mode == "edge" else "otsu_uncovered_region"
         if coverage >= config.missing_coverage:
             # A first-pass mask can cover several edge-enclosed grains.  Such
             # a region is covered in the binary sense but unresolved as an
@@ -247,7 +269,10 @@ def missing_positive_proposals(
             dominant_area = int((label_image == dominant_id).sum())
             if dominant_area / max(area, 1) < config.merged_area_ratio:
                 continue
-            reason = "edge_enclosed_region_inside_merged_mask"
+            reason = (
+                "edge_enclosed_region_inside_merged_mask"
+                if mode == "edge" else "otsu_region_inside_merged_mask"
+            )
         ring = binary_dilation(region, iterations=3) & ~region
         if not ring.any():
             continue

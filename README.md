@@ -1,10 +1,64 @@
-# TopoMeta-SAM2
+# MicroTopo
 
-Minimal metrology-aware refinement core for SAM2 material microscopy workflows.
+Training-free instance-mask refinement and metrology for materials microscopy.
+MicroTopo uses image-derived prompts to recover missed regions and evaluates
+how mask changes affect instance quality, grain counts, and size distributions.
 
-The current code is deliberately model-agnostic. SAM2 (or SAMM/Cellpose-SAM)
-should produce an integer instance-label image (`0` = background); local repair
-proposals can then be ranked by their expected change to material measurements.
+## Selected results
+
+![Four synthetic microscopy cases comparing zero-shot SAM2, candidate generation, SAM2 re-prompting, and auditor selection against ground truth](figures/segmentation_comparison/segmentation_comparison.png)
+
+Four held-out synthetic Voronoi cases illustrate an earlier SAM2 re-prompting
+and metrology-auditing workflow. The examples include a typical result, a
+topology improvement, a metrology improvement, and a failure case.
+[Figure and case-selection details](figures/segmentation_comparison/README.md)
+
+### Self-Prompt on synthetic grain images
+
+On 120 held-out noisy Voronoi images, the A/B test starts with the same
+first-pass masks from the released MatSAM prompt generator ported to SAM2.1
+Hiera-B+. Each row shows the per-image mean and the paired bootstrap 95%
+confidence interval for the change.
+
+| Metric | First pass | + Self-Prompt | Change (95% CI) |
+| --- | ---: | ---: | ---: |
+| Adjusted Rand index ↑ | 0.0514 | **0.1005** | +0.0491 [0.0405, 0.0579] |
+| Dice ↑ | 0.0967 | **0.1643** | +0.0676 [0.0525, 0.0842] |
+| Panoptic quality ↑ | 0.0643 | **0.1102** | +0.0458 [0.0354, 0.0569] |
+| Relative count error ↓ | 0.8397 | **0.7431** | −0.0966 [−0.1148, −0.0783] |
+
+The first pass misses many grains, and relative count error is still 74.3%
+after refinement. [Full validation and test results](results/public_matsam2_ab/RESULTS.md) ·
+[Evaluation workflow](scripts/submit_public_matsam2_ab.sh)
+
+In a second synthetic comparison using the paper-expanded prompt profile,
+iterative CriticPrompt reduces normalized diameter Wasserstein distance
+from 1.8474 to 1.0195. Single-pass Self-Prompt reaches 1.1239 on the same
+metric and achieves higher panoptic quality (0.1012 vs. 0.0887).
+[Metrology and iteration results](results/criticprompt_full/RESULTS.md)
+
+### MatSAM reproduction on public microscopy datasets
+
+Using the released notebook and original SAM ViT-H checkpoint, the
+reproduced binary mIoU values round to the paper's Table 3 values on all
+four datasets. With Self-Prompt, the image-weighted average across all 16
+images decreases from **0.8407 to 0.8354**, with the largest drop on NBS-2.
+
+| Dataset | Images | Reproduced MatSAM | + Self-Prompt |
+| --- | ---: | ---: | ---: |
+| NBS-1 | 4 | 0.9104 | 0.9104 |
+| NBS-2 | 5 | 0.8167 | 0.7999 |
+| AZA | 2 | 0.9620 | 0.9620 |
+| UHCS | 5 | 0.7604 | 0.7603 |
+
+[Reproduction protocol and sensitivity results](results/matsam_paper_reproduction/RESULTS.md) ·
+[Reproduction script](scripts/reproduce_matsam_public.py)
+
+## Python API
+
+The `topometa` package accepts an integer instance-label image from SAM2 or
+another segmenter (`0` = background). It ranks local repair proposals by their
+expected effect on material measurements.
 
 ```python
 from topometa import measure, rank_candidates
@@ -29,8 +83,8 @@ result = refine_labels(
 print(result.stopped_reason, result.history)
 ```
 
-The current loop applies local label alternatives. A SAM2 adapter should
-replace those alternatives with decoder outputs from re-prompting.
+This deterministic loop applies local label alternatives. The Self-Prompt
+workflow below proposes new masks with a frozen SAM2 decoder.
 
 ## Training-free Self-Prompt MatSAM2
 
@@ -77,7 +131,7 @@ Keep the ExOne dataset and checkpoints on Viper/Raven2. On that host:
 ```bash
 git clone https://github.com/facebookresearch/sam2.git
 cd sam2 && pip install -e .
-cd /path/to/TopoMeta-SAM2
+cd /path/to/MicroTopo
 pip install -r requirements-gpu.txt
 python scripts/scan_dataset.py /data/exone --output manifests/exone.jsonl
 SAM2_REPO=/path/to/sam2 SAM2_CONFIG=/path/to/config.yaml \\

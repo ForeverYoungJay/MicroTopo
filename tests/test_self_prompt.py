@@ -53,6 +53,16 @@ class SelfPromptTests(unittest.TestCase):
         self.assertTrue(proposals)
         self.assertEqual(proposals[0].reason, "edge_enclosed_region_inside_merged_mask")
 
+    def test_otsu_mode_proposes_multiphase_point(self):
+        image = np.full((64, 64), 30, dtype=np.uint8)
+        image[18:46, 18:46] = 220
+        config = FeedbackConfig(min_missing_area=10, min_missing_contrast=0.1)
+        proposals = missing_positive_proposals(
+            image, np.zeros_like(image, dtype=bool), config=config, mode="otsu"
+        )
+        self.assertTrue(proposals)
+        self.assertTrue(proposals[0].reason.startswith("otsu_"))
+
     def test_coherent_gray_outlier_proposes_negative_point(self):
         image = np.full((64, 64), 100, dtype=np.uint8)
         image[26:38, 26:38] = 220

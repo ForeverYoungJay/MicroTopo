@@ -1,0 +1,60 @@
+{
+  "model": "SAM ViT-H",
+  "checkpoint": "/raven/u/jiya/checkpoints/sam_vit_h_4b8939.pth",
+  "upstream_commit": "cbea7edaada991d88d7dfee656bd7e3dac09863f",
+  "layers": 0,
+  "crop_overlap_ratio": 0.3413333333333333,
+  "metric": "released binary mean IoU (background and foreground classes)",
+  "dataset_configs": {
+    "aza": {
+      "points_per_side": 32,
+      "method_type": 2,
+      "pred_iou_thresh": 0.85,
+      "stability_score_thresh": 0.88,
+      "box_nms_thresh": 0.7,
+      "crop_nms_thresh": 0.7,
+      "gray_max": 105,
+      "area_min": 0,
+      "area_max": 15000
+    },
+    "nbs2": {
+      "points_per_side": 51,
+      "method_type": 1,
+      "pred_iou_thresh": 0.92,
+      "stability_score_thresh": 0.95,
+      "box_nms_thresh": 0.9,
+      "crop_nms_thresh": 0.9,
+      "gray_max": 255,
+      "area_min": 0,
+      "area_max": 50000
+    },
+    "nbs3": {
+      "points_per_side": 54,
+      "method_type": 2,
+      "pred_iou_thresh": 0.9,
+      "stability_score_thresh": 0.92,
+      "box_nms_thresh": 0.72,
+      "crop_nms_thresh": 0.72,
+      "gray_max": 255,
+      "area_min": 0,
+      "area_max": 50000
+    },
+    "uhcs": {
+      "points_per_side": 80,
+      "method_type": 2,
+      "pred_iou_thresh": 0.88,
+      "stability_score_thresh": 0.9,
+      "box_nms_thresh": 0.7,
+      "crop_nms_thresh": 0.7,
+      "gray_max": 255,
+      "area_min": 2,
+      "area_max": 250
+    }
+  },
+  "means": {
+    "aza": 0.961972490641734,
+    "nbs2": 0.9104416634864849,
+    "nbs3": 0.8166926049074744,
+    "uhcs": 0.7603902794041182
+  }
+}

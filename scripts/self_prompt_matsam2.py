@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image
 from scipy.ndimage import label, zoom
 
-from topometa.sam2_adapter import Prompt, SAM2ImageRunner
+from topometa.sam2_adapter import Prompt
 from topometa.self_prompt import (
     FeedbackConfig,
     boundary_agreement,
@@ -72,6 +72,35 @@ def _fixed_box(point: tuple[float, float], size: int, shape: tuple[int, int]):
     return max(0.0, x - half), max(0.0, y - half), min(float(shape[1]), x + half), min(float(shape[0]), y + half)
 
 
+def _passes_final_filter(mask: np.ndarray, image: np.ndarray, args: argparse.Namespace) -> bool:
+    area = int(np.asarray(mask, dtype=bool).sum())
+    if args.final_min_area is not None and area < args.final_min_area:
+        return False
+    if args.final_max_area is not None and area > args.final_max_area:
+        return False
+    if args.final_max_gray is not None:
+        average = float(np.average(image[np.where(mask)])) if area else float("nan")
+        if not average <= args.final_max_gray:
+            return False
+    return True
+
+
+def _foreground_appearance_consistent(
+    image: np.ndarray, candidate: np.ndarray, foreground: np.ndarray
+) -> tuple[bool, float, float]:
+    values = np.asarray(image, dtype=np.float32)
+    gray = values[..., :3] @ np.asarray([0.299, 0.587, 0.114], dtype=np.float32)
+    candidate = np.asarray(candidate, dtype=bool)
+    foreground = np.asarray(foreground, dtype=bool)
+    background = ~foreground
+    if not candidate.any() or not foreground.any() or not background.any():
+        return True, 0.0, 0.0
+    center = float(np.median(gray[candidate]))
+    foreground_distance = abs(center - float(np.median(gray[foreground])))
+    background_distance = abs(center - float(np.median(gray[background])))
+    return foreground_distance <= background_distance, foreground_distance, background_distance
+
+
 def _assemble(instances: list[dict], shape: tuple[int, int]) -> np.ndarray:
     labels = np.zeros(shape, dtype=np.uint16)
     occupied = np.zeros(shape, dtype=bool)
@@ -95,8 +124,11 @@ def _diagnostic(item: dict) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--images", type=Path, required=True)
-    parser.add_argument("--config", required=True)
+    parser.add_argument("--backend", choices=("sam2", "sam1"), default="sam2")
+    parser.add_argument("--config", help="SAM2 model config; required for --backend sam2")
+    parser.add_argument("--matsam-root", type=Path, help="Released MatSAM source; required for --backend sam1")
     parser.add_argument("--checkpoint", required=True)
+    parser.add_argument("--device", default="cuda")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--points-per-side", type=int, default=24)
     parser.add_argument(
@@ -112,6 +144,11 @@ def main() -> None:
     parser.add_argument("--max-area-ratio", type=float, default=1.80)
     parser.add_argument("--min-new-mask-score", type=float, default=0.75)
     parser.add_argument("--missing-box-size", type=int, default=96)
+    parser.add_argument("--final-min-area", type=int)
+    parser.add_argument("--final-max-area", type=int)
+    parser.add_argument("--final-max-gray", type=float)
+    parser.add_argument("--positive-proposal-mode", choices=("edge", "otsu"), default="edge")
+    parser.add_argument("--positive-appearance-gate", action="store_true")
     parser.add_argument("--sample-list", type=Path)
     parser.add_argument("--image-glob", default="*.png")
     parser.add_argument("--limit", type=int)
@@ -136,7 +173,16 @@ def main() -> None:
     if not paths:
         raise SystemExit("no matching images")
 
-    runner = SAM2ImageRunner(args.config, args.checkpoint)
+    if args.backend == "sam2":
+        if not args.config:
+            raise SystemExit("--config is required for --backend sam2")
+        from topometa.sam2_adapter import SAM2ImageRunner
+        runner = SAM2ImageRunner(args.config, args.checkpoint, device=args.device)
+    else:
+        if not args.matsam_root:
+            raise SystemExit("--matsam-root is required for --backend sam1")
+        from topometa.sam1_adapter import SAM1ImageRunner
+        runner = SAM1ImageRunner(args.matsam_root, args.checkpoint, device=args.device)
     feedback_config = FeedbackConfig()
     for image_index, image_path in enumerate(paths, 1):
         sample_id = image_path.stem
@@ -216,6 +262,7 @@ def main() -> None:
                     and repaired_evidence.quality >= evidence.quality + args.min_quality_gain
                     and repaired_evidence.multiscale_consistency >= evidence.multiscale_consistency + args.min_multiscale_gain
                     and repaired_evidence.boundary_confidence >= evidence.boundary_confidence + args.min_boundary_gain
+                    and _passes_final_filter(repaired, image, args)
                 ):
                     selected_mask, selected_evidence = repaired, repaired_evidence
                     action = f"{feedback_kind}_accepted"
@@ -233,7 +280,9 @@ def main() -> None:
             })
 
         foreground = initial_labels > 0
-        positive_proposals = missing_positive_proposals(image, initial_labels, config=feedback_config)
+        positive_proposals = missing_positive_proposals(
+            image, initial_labels, config=feedback_config, mode=args.positive_proposal_mode
+        )
         positive_attempts = []
         for proposal in positive_proposals:
             point = (proposal.x, proposal.y)
@@ -259,7 +308,16 @@ def main() -> None:
             parent_area = int((initial_labels == parent_id).sum()) if parent_id else 0
             area_ratio = int(new_mask.sum()) / max(parent_area, 1)
             geometry_ok = (0.02 <= area_ratio <= 0.80) if merged_split else overlap < 0.25
-            accepted = score >= args.min_new_mask_score and not evidence.suspicious and geometry_ok
+            appearance_ok, foreground_distance, background_distance = (
+                _foreground_appearance_consistent(image, new_mask, foreground)
+            )
+            accepted = (
+                score >= args.min_new_mask_score
+                and not evidence.suspicious
+                and geometry_ok
+                and _passes_final_filter(new_mask, image, args)
+                and (not args.positive_appearance_gate or appearance_ok)
+            )
             positive_attempts.append({
                 "proposal": proposal.as_dict(),
                 "sam2_score": score,
@@ -267,6 +325,9 @@ def main() -> None:
                 "foreground_overlap": overlap,
                 "parent_instance_id": parent_id,
                 "parent_area_ratio": area_ratio,
+                "foreground_appearance_distance": foreground_distance,
+                "background_appearance_distance": background_distance,
+                "appearance_consistent": appearance_ok,
                 "accepted": accepted,
             })
             if accepted:
@@ -284,7 +345,7 @@ def main() -> None:
         np.save(output_path, refined)
         diagnostic_path.write_text(json.dumps({
             "image": str(image_path),
-            "method": "training-free Self-Prompt MatSAM2",
+            "method": f"training-free Self-Prompt {args.backend.upper()}",
             "thresholds": vars(args),
             "initial_instances": len(instances),
             "output_instances": int(refined.max()),

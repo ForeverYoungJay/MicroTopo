@@ -27,6 +27,7 @@ class MatSAMPromptConfig:
     min_edge_component: int = 15
     dilation_size: int = 5
     edge_densification: bool = True
+    preserve_upstream_coordinate_normalization: bool = False
 
 
 def regular_grid(n_per_side: int) -> np.ndarray:
@@ -94,7 +95,13 @@ def roi_centroids(image: np.ndarray, config: MatSAMPromptConfig) -> np.ndarray:
         if moments["m00"] != 0:
             x = moments["m10"] / moments["m00"]
             y = moments["m01"] / moments["m00"]
-            points.append((x / width, y / height))
+            if config.preserve_upstream_coordinate_normalization:
+                # The released MatSAM PromptGenerator divides x by image
+                # height and y by image width. Preserve this for exact
+                # backend comparisons, including its behavior on UHCS.
+                points.append((x / height, y / width))
+            else:
+                points.append((x / width, y / height))
     return np.asarray(points, dtype=np.float32).reshape(-1, 2)
 
 
@@ -150,6 +157,7 @@ def build_matsam_point_grids(
     metadata = {
         "roi_method": config.method,
         "roi_points": int(len(roi)),
+        "upstream_coordinate_normalization": config.preserve_upstream_coordinate_normalization,
         "crop_fractions": ["1/1", "1/4", "1/16"][: config.crop_layers + 1],
         "edge_geometry": (
             "half-grid-spacing perimeter (paper step specified; geometry not released)"

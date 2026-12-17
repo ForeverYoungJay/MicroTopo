@@ -82,6 +82,7 @@ def main() -> None:
         points_per_side=args.points_per_side,
         dedup_distance_px=args.dedup_distance_px,
         edge_densification=not args.no_edge_densification,
+        preserve_upstream_coordinate_normalization=args.profile == "public_source",
     )
     runner = SAM2ImageRunner(args.config, args.checkpoint)
     for index, image_path in enumerate(paths, 1):
